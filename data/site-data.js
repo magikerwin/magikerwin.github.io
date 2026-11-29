@@ -17,10 +17,10 @@
  *
  * Optional visual overrides:
  *   - label / badge: short tile text (auto-derived if omitted)
- *   - preset: "curve" | "matrix" | "camera" | "map" | "helmet" | "face" |
+ *   - preset: "splats" | "curve" | "matrix" | "camera" | "map" | "helmet" | "face" |
  *             "pedestrian" | "vehicle" | "robot" | "graph" | "nodes" |
  *             "blocks" | "trio" | "bars" | "type"
- *   - theme:  "crimson" | "cream" | "forest" | "orange" | "cobalt" | "obsidian" |
+ *   - theme:  "space" | "crimson" | "cream" | "forest" | "orange" | "cobalt" | "obsidian" |
  *             "gold" | "paper" | "blush" | "slate" | "sand" | "indigo" | "stone" | "teal"
  *   - image:  "./images/my_demo.png" (real photo/screenshot with Swiss footer overlay)
  *   - art:    "<svg ...>...</svg>" (raw custom SVG override)
@@ -168,6 +168,12 @@ export const SITE_DATA = {
    * DNA spine beads, Career era swatches, and 4-column Poster Gallery.
    */
   projects: [
+    {
+      label: "BURN 3DGS", badge: "WGPU", preset: "splats", theme: "space",
+      category: "Rust & WASM", kind: "GitHub", stack: "Rust · WebGPU",
+      title: "NeRF-Guided 3D Gaussian Splatting (Rust-Burn & WebGPU)",
+      url: "https://github.com/magikerwin/burn-nerf-guided-splats",
+    },
     {
       label: "BURN GEN", badge: "WASM", preset: "curve", theme: "crimson",
       category: "Rust & WASM", kind: "GitHub", stack: "Rust · WASM",

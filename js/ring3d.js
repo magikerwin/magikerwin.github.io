@@ -157,7 +157,7 @@ export function initRing3D(tiles) {
     .join("");
 
   const tileEls = Array.from(origin.querySelectorAll(".ring-tile"));
-  const svgScene = createSvgScene(unifiedSvg, PAIRS, tileStyles, tileIsLight);
+  const svgScene = createSvgScene(unifiedSvg, Math.floor(N / 2), tileStyles, tileIsLight);
 
   let radius = 330;
   let persp = 1150;
@@ -525,8 +525,8 @@ export function initRing3D(tiles) {
       const phi = phiDeg * DEG;
       if (pair === PAIRS - 1) bottomPhiRad = phi;
 
-      // Skip full 3D tile DOM transforms once hero is scrolled completely off-screen
-      if (!heroOnScreen && pair < PAIRS - 1) continue;
+      // Skip full 3D tile DOM transforms once hero is scrolled completely off-screen (keep last 2 tiles so both strands stay populated even for odd N)
+      if (!heroOnScreen && i < N - 2) continue;
 
       const thetaDeg = i * STEP + angle;
       const theta = thetaDeg * DEG;
