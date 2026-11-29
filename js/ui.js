@@ -30,23 +30,13 @@ function renderFoundationCard(f, stats) {
           <div class="dna-kicker"><span>${f.kickerLeft}</span><span>${f.kickerRight}</span></div>
           <div class="focus-list">
             ${f.items
-              .map((it) => {
-                const legsHtml = it.triLegs?.length
-                  ? `<div class="tri-legs">${it.triLegs
-                      .map((leg) => {
-                        const m = TRI_META[leg];
-                        if (!m) return "";
-                        return `<button class="tri-leg" type="button" data-tri-leg="${leg}" style="--leg-accent:${m.color};" title="Tap for ${m.label} log">${m.icon}<span>${m.label}</span></button>`;
-                      })
-                      .join("")}</div>`
-                  : "";
-                return `
+              .map(
+                (it) => `
                 <div class="focus-row">
                   <div class="spec-label">${it.label}</div>
                   <div class="focus-val">${it.value}</div>
-                  ${legsHtml}
-                </div>`;
-              })
+                </div>`
+              )
               .join("")}
           </div>
         </div>
@@ -257,7 +247,7 @@ function formatWatchClock(ms) {
   return `${mm}:${ss}`;
 }
 
-function initAvatarEasterEgg(quotes, races, showToast) {
+function initAvatarEasterEgg(quotes, races) {
   const orderedQuotes = TRI_LEG_ORDER.map((leg) => quotes.find((q) => q.leg === leg)).filter(Boolean);
   const seq = orderedQuotes.length ? orderedQuotes : quotes;
   if (!seq.length) return;
@@ -434,28 +424,6 @@ function initAvatarEasterEgg(quotes, races, showToast) {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen) closeBubble(); });
     window.addEventListener("scroll", () => { if (isOpen && window.scrollY > 40) closeBubble(); }, { passive: true });
   }
-
-  // Completing all 3 legs (SWIM + BIKE + RUN) in Highlights also unlocks the Race Log
-  const completedLegs = new Set();
-  const legBtns = Array.from(document.querySelectorAll(".tri-leg[data-tri-leg]"));
-  legBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const leg = btn.dataset.triLeg;
-      const q = quotes.find((item) => item.leg === leg);
-      if (raceModal) {
-        completedLegs.add(leg);
-        btn.classList.add("is-done");
-        if (completedLegs.size >= legBtns.length && legBtns.length >= 3) {
-          completedLegs.clear();
-          legBtns.forEach((b) => b.classList.remove("is-done"));
-          showToast("Triathlon complete ✓ Opening Race Log…", 1800);
-          setTimeout(() => raceModal.open(), 220);
-          return;
-        }
-      }
-      if (q) showToast(`${q.tag} · ${q.text}`, 3400);
-    });
-  });
 }
 
 export function initUI(data) {
@@ -566,7 +534,7 @@ export function initUI(data) {
     showToast(`Copied ${profile.email}`);
   });
 
-  initAvatarEasterEgg(profile.avatarQuotes || [], triathlonLog || [], showToast);
+  initAvatarEasterEgg(profile.avatarQuotes || [], triathlonLog || []);
 
   // 02 · Open 4-Column Swiss Poster Gallery (auto-derived categories)
   const numbered = projects.map((p, i) => ({ ...p, code: String(i + 1).padStart(2, "0") }));

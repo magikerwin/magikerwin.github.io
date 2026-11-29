@@ -95,11 +95,6 @@ export const SITE_DATA = {
             value: "On-device ML compression (distillation, quantization, pruning) for denoising, deblurring & super-resolution",
           },
           { label: "Side Lab", value: "Rust + Burn neural nets compiled to WebGPU & WASM" },
-          {
-            label: "Endurance",
-            value: "Triathlete",
-            triLegs: ["swim", "bike", "run"],
-          },
         ],
       },
     },
