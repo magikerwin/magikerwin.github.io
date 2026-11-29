@@ -57,12 +57,6 @@ export const SITE_DATA = {
         color: "#D99B00",
         text: "Final kilometers: battery 10%. Executing banana_gel.sh to avoid meltdown.",
       },
-      {
-        leg: "transition",
-        tag: "T1 → T2",
-        color: "#1943B8",
-        text: "Transition zone: hot-swapping hardware under race-day latency.",
-      },
     ],
     links: {
       github: "https://github.com/magikerwin",

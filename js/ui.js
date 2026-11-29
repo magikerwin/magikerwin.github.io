@@ -16,12 +16,9 @@ const TRI_META = {
     color: "#D99B00",
     icon: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="5.5" r="2.2" fill="currentColor" stroke="none"/><path d="M13 9.5l-2.5 5 4.5 2.5-1.5 4.5M10.5 14.5L6 16.5M9 10.5l4-1 3.5 2.5"/></svg>`,
   },
-  transition: {
-    label: "T1 → T2",
-    color: "#1943B8",
-    icon: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h14l-3.5-3.5M20 15H6l3.5 3.5"/></svg>`,
-  },
 };
+
+const TRI_LEG_ORDER = ["swim", "bike", "run"];
 
 function renderFoundationCard(f, stats) {
   const variantClass = f.variant ? ` ${f.variant}` : "";
@@ -250,7 +247,9 @@ function initTriathlonLog(races) {
 }
 
 function initAvatarEasterEgg(quotes, races, showToast) {
-  if (!quotes.length) return;
+  const orderedQuotes = TRI_LEG_ORDER.map((leg) => quotes.find((q) => q.leg === leg)).filter(Boolean);
+  const seq = orderedQuotes.length ? orderedQuotes : quotes;
+  if (!seq.length) return;
   const raceModal = initTriathlonLog(races);
   const avatarBtn = document.getElementById("avatar-trigger");
   const avatarBubble = document.getElementById("avatar-bubble");
@@ -259,22 +258,23 @@ function initAvatarEasterEgg(quotes, races, showToast) {
   const abText = document.getElementById("ab-text");
 
   if (avatarBtn && avatarBubble) {
-    let qIdx = -1;
     let tapCount = 0;
     let isOpen = false;
     let pinned = false;
+    let unlocking = false;
     let closeTimer = null;
+    let unlockTimer = null;
 
-    const showBubble = (stepLabel) => {
+    const showBubble = (idx, stepLabel) => {
       clearTimeout(closeTimer);
-      qIdx = (qIdx + 1) % quotes.length;
-      const q = quotes[qIdx];
-      const meta = TRI_META[q.leg] || TRI_META.transition;
+      const safeIdx = ((idx % seq.length) + seq.length) % seq.length;
+      const q = seq[safeIdx];
+      const meta = TRI_META[q.leg] || TRI_META.swim;
       const accent = q.color || meta.color;
       avatarBtn.style.setProperty("--tri-accent", accent);
       avatarBubble.style.setProperty("--tri-accent", accent);
       abTag.innerHTML = `${meta.icon}<span>${q.tag}</span>`;
-      abStep.textContent = stepLabel || `${qIdx + 1}/${quotes.length} · TAP`;
+      abStep.textContent = stepLabel || `${safeIdx + 1}/${seq.length} · TAP`;
       abText.textContent = q.text;
       avatarBubble.hidden = false;
       requestAnimationFrame(() => avatarBubble.classList.add("show"));
@@ -285,6 +285,9 @@ function initAvatarEasterEgg(quotes, races, showToast) {
 
     const closeBubble = () => {
       clearTimeout(closeTimer);
+      clearTimeout(unlockTimer);
+      tapCount = 0;
+      unlocking = false;
       if (!isOpen) return;
       isOpen = false;
       pinned = false;
@@ -300,7 +303,7 @@ function initAvatarEasterEgg(quotes, races, showToast) {
 
     if (window.matchMedia("(hover: hover)").matches) {
       avatarBtn.addEventListener("mouseenter", () => {
-        if (!isOpen) showBubble(raceModal ? "TAP 3× FOR LOG" : "");
+        if (!isOpen) showBubble(0, raceModal ? "TAP 3× FOR LOG" : "");
       });
       avatarBtn.addEventListener("mouseleave", () => scheduleClose(220));
       avatarBubble.addEventListener("mouseenter", () => clearTimeout(closeTimer));
@@ -309,22 +312,27 @@ function initAvatarEasterEgg(quotes, races, showToast) {
 
     const handleTap = (e) => {
       e.stopPropagation();
+      if (unlocking) return;
       pinned = true;
       if (!raceModal) {
-        showBubble();
+        const idx = tapCount % seq.length;
+        tapCount += 1;
+        showBubble(idx);
         return;
       }
+      const idx = tapCount;
       tapCount += 1;
-      if (tapCount >= 3) {
-        tapCount = 0;
-        showBubble("UNLOCKED ✓");
-        setTimeout(() => {
+      if (tapCount >= seq.length) {
+        unlocking = true;
+        showBubble(seq.length - 1, `${seq.length}/${seq.length} · UNLOCKED ✓`);
+        unlockTimer = setTimeout(() => {
           closeBubble();
           raceModal.open();
         }, 260);
       } else {
-        const left = 3 - tapCount;
-        showBubble(`${tapCount}/3 · ${left} MORE TAP${left > 1 ? "S" : ""}`);
+        const nextTag = seq[tapCount]?.tag;
+        const nextHint = nextTag ? `NEXT: ${nextTag}` : `${seq.length - tapCount} MORE`;
+        showBubble(idx, `${tapCount}/${seq.length} · ${nextHint}`);
       }
     };
 
