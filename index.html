@@ -33,11 +33,26 @@
             </button>
             <a href="#top" id="brand-name" class="brand" aria-label="Back to top">KERWIN</a>
             <div id="avatar-bubble" class="avatar-bubble" role="status" aria-live="polite" hidden>
+              <div id="ab-laps" class="ab-laps" aria-hidden="true">
+                <span class="ab-lap" data-lap="swim">○ SWIM</span>
+                <span class="ab-lap-arr">→</span>
+                <span class="ab-lap" data-lap="bike">○ BIKE</span>
+                <span class="ab-lap-arr">→</span>
+                <span class="ab-lap" data-lap="run">○ RUN</span>
+              </div>
+              <div id="ab-watch" class="ab-watch" hidden>
+                <span id="ab-clock" class="ab-clock">⏱ 00:00.00</span>
+                <span id="ab-splits" class="ab-splits">LEG 1/3 · LIVE</span>
+              </div>
               <div class="ab-head">
                 <span id="ab-tag" class="ab-tag"></span>
                 <span id="ab-step" class="ab-step"></span>
               </div>
               <p id="ab-text" class="ab-text"></p>
+              <button id="ab-finish" class="ab-finish" type="button" hidden>
+                <span id="ab-finish-label">🏁 Cross Finish Line · Open Race Log</span>
+                <span aria-hidden="true">↗</span>
+              </button>
             </div>
           </div>
 
@@ -171,7 +186,7 @@
     <div class="tri-sheet">
       <div class="tri-sheet-head">
         <div>
-          <div class="tri-sheet-kicker">Endurance Telemetry · Unlocked</div>
+          <div id="tri-sheet-kicker" class="tri-sheet-kicker">Endurance Telemetry · Unlocked</div>
           <h2 id="tri-modal-title" class="tri-sheet-title">Triathlon Race Log</h2>
         </div>
         <button id="tri-modal-close" class="tri-sheet-close" type="button" aria-label="Close race log">Close ✕</button>
