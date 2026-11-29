@@ -201,6 +201,8 @@ export function initRing3D(tiles) {
     helixTopY: window.innerHeight,
     helixBotY: 1780,
     tileW: 146,
+    ringFitScale: 1,
+    ringOffsetY: 0,
     isPhone: window.innerWidth <= 680,
     isMid: window.innerWidth <= 960,
   };
@@ -219,7 +221,30 @@ export function initRing3D(tiles) {
     const isMid = window.innerWidth <= 960;
     const gap = isPhone ? 8 : 14;
     persp = isPhone ? 950 : 1150;
-    radius = Math.round((tileW + gap) / (2 * Math.sin(Math.PI / Math.max(N, 5))));
+    const baseRadius = Math.round((tileW + gap) / (2 * Math.sin(Math.PI / Math.max(N, 5))));
+    const stageH = stageRect.height || 300;
+
+    // Analytical 3D perspective bounds (front active tile vs back tile) for exact optical centering & zoom auto-fit
+    const zFront0 = baseRadius * cosX - baseRadius * 0.5 + 36;
+    const pfFront0 = persp / Math.max(persp - zFront0, 120);
+    const bot0 = (-baseRadius * sinX + tileW * 0.5 * 1.11 + 8) * pfFront0;
+    const zBack0 = -baseRadius * cosX - baseRadius * 0.5;
+    const pfBack0 = persp / Math.max(persp - zBack0, 120);
+    const top0 = (baseRadius * sinX - tileW * 0.5 - 4) * pfBack0;
+    const ringH0 = Math.max(bot0 - top0, 1);
+
+    const padV = isPhone ? 18 : 26;
+    const availH = Math.max(stageH - padV, 160);
+    const ringFitScale = Math.max(0.55, Math.min(1, availH / ringH0));
+    radius = Math.round(baseRadius * ringFitScale);
+
+    const zFrontS = radius * cosX - radius * 0.5 + 36 * ringFitScale;
+    const pfFrontS = persp / Math.max(persp - zFrontS, 120);
+    const botS = (-radius * sinX + (tileW * 0.5 * 1.11 + 8) * ringFitScale) * pfFrontS;
+    const zBackS = -radius * cosX - radius * 0.5;
+    const pfBackS = persp / Math.max(persp - zBackS, 120);
+    const topS = (radius * sinX - (tileW * 0.5 + 4) * ringFitScale) * pfBackS;
+    const ringOffsetY = -(botS + topS) / (pfFrontS + pfBackS);
 
     const ww = worldRect.width || window.innerWidth;
     const wh = worldRect.height || 1800;
@@ -238,12 +263,14 @@ export function initRing3D(tiles) {
     lay.heroOffX = heroRect.left - worldRect.left;
     lay.stageOffX = stageRect.left - heroRect.left + stageRect.width / 2;
     lay.stageOffY = stageRect.top - heroRect.top + stageRect.height / 2;
-    lay.stageH = stageRect.height || 300;
+    lay.stageH = stageH;
     lay.plaqueBotOffY = bottomRect ? (bottomRect.bottom - heroRect.top) : (hh - 30);
     lay.spineCx = anchorRect.width > 0 ? (anchorRect.left - worldRect.left + anchorRect.width / 2) : ww / 2;
     lay.helixTopY = helixRect.top - worldRect.top;
     lay.helixBotY = helixRect.bottom - worldRect.top - 16;
     lay.tileW = tileW;
+    lay.ringFitScale = ringFitScale;
+    lay.ringOffsetY = ringOffsetY;
     lay.isPhone = isPhone;
     lay.isMid = isMid;
 
@@ -535,7 +562,7 @@ export function initRing3D(tiles) {
       const x1 = x0 * cosZ;
       const y1 = x0 * sinZ;
       const xRing = x1;
-      const yRing = y1 * cosX - z0 * sinX;
+      const yRing = y1 * cosX - z0 * sinX + lay.ringOffsetY;
       const zRing = y1 * sinX + z0 * cosX - radius * 0.5;
       const ryRing = normDeg(thetaDeg);
 
@@ -553,10 +580,10 @@ export function initRing3D(tiles) {
         const rx = lerp(TILT_X, rxDna, e);
         const rz = lerp(TILT_Z, 0, e);
         const ry = lerp(ryRing, ryDna, e);
-        const sc = lerp(1, dnaScale, e);
+        const sc = lerp(lay.ringFitScale, dnaScale, e);
 
         const isAct = i === activeTargetIdx;
-        const zLift = isAct ? 36 * spotlightStrength : 0;
+        const zLift = isAct ? 36 * lay.ringFitScale * spotlightStrength : 0;
         const scMult = isAct ? lerp(1, 1.11, spotlightStrength) : 1;
 
         tileEls[i].style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${(z + zLift).toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${(sc * scMult).toFixed(3)})`;
