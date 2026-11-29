@@ -67,8 +67,8 @@ function deriveBadge(t) {
 function footerLabels(label, badge, fg) {
   const safeLabel = esc(label);
   const safeBadge = esc(badge);
-  const combined = safeLabel.length + (safeBadge ? safeBadge.length * 0.6 : 0);
-  const size = combined > 10 ? 11 : combined > 8 ? 13 : 15.5;
+  const combined = safeLabel.length + (safeBadge ? safeBadge.length * 0.65 : 0);
+  const size = combined > 11.5 ? 10 : combined > 9.5 ? 11.2 : combined > 8 ? 13 : 15.5;
   return `
     <text x="12" y="106" fill="${fg}" font-size="${size}" font-weight="900" font-family="system-ui,sans-serif" letter-spacing="-0.35">${safeLabel}</text>
     ${safeBadge ? `<text x="108" y="106" text-anchor="end" fill="${fg}" opacity="0.68" font-size="7.2" font-family="monospace">${safeBadge}</text>` : ""}
@@ -89,6 +89,49 @@ function cvBrackets(x, y, w, h, color, len = 10, sw = 2.6, op = 0.85) {
 }
 
 const PRESETS = {
+  /* P1 · Pixel 10 Pro 100x Zoom / Zoom Enhance (Telephoto Optical Reticle) */
+  zoom: (t, c) => `
+    <g stroke="${c.fg}" stroke-opacity="0.22" stroke-width="1.4" fill="none">
+      <circle cx="60" cy="48" r="32" stroke-dasharray="3 4"/>
+      <line x1="60" y1="12" x2="60" y2="23"/>
+      <line x1="60" y1="73" x2="60" y2="84"/>
+      <line x1="24" y1="48" x2="35" y2="48"/>
+      <line x1="85" y1="48" x2="96" y2="48"/>
+    </g>
+    <circle cx="60" cy="48" r="21" fill="none" stroke="${c.soft}" stroke-width="2.8"/>
+    <circle cx="60" cy="48" r="11" fill="${c.accent}" fill-opacity="0.22" stroke="${c.accent}" stroke-width="2.2"/>
+    <circle cx="60" cy="48" r="4.2" fill="${c.fg}"/>
+    <circle cx="75" cy="33" r="3" fill="${c.accent}"/>
+    ${footerLabels(deriveLabel(t), deriveBadge(t), c.fg)}
+  `,
+
+  /* P2 · Guided Frame on Pixel 8 (Accessibility Audio/Haptic Viewfinder Lock) */
+  guided: (t, c) => `
+    ${cvBrackets(18, 16, 84, 64, c.soft, 13, 3, 0.92)}
+    <circle cx="60" cy="48" r="18" fill="none" stroke="${c.fg}" stroke-opacity="0.3" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <circle cx="60" cy="48" r="10.5" fill="none" stroke="${c.accent}" stroke-width="2.8"/>
+    <circle cx="60" cy="48" r="3.8" fill="${c.accent}"/>
+    <path d="M32 39 A22 22 0 0 0 32 57" fill="none" stroke="${c.fg}" stroke-width="2.4" stroke-linecap="round" opacity="0.82"/>
+    <path d="M88 39 A22 22 0 0 1 88 57" fill="none" stroke="${c.fg}" stroke-width="2.4" stroke-linecap="round" opacity="0.82"/>
+    ${footerLabels(deriveLabel(t), deriveBadge(t), c.fg)}
+  `,
+
+  /* P3 · Pixel Palm Timer (Geometric Raised Palm + Countdown Arc) */
+  palm: (t, c) => `
+    <circle cx="60" cy="48" r="32" fill="none" stroke="${c.fg}" stroke-opacity="0.2" stroke-width="2"/>
+    <path d="M60 16 A32 32 0 0 1 92 48" fill="none" stroke="${c.accent}" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="92" cy="48" r="3.6" fill="${c.accent}"/>
+    <g fill="${c.soft}">
+      <rect x="47" y="47" width="26" height="22" rx="9"/>
+      <rect x="46" y="30" width="5.5" height="21" rx="2.75"/>
+      <rect x="53.5" y="25" width="5.5" height="26" rx="2.75"/>
+      <rect x="61" y="27" width="5.5" height="24" rx="2.75"/>
+      <rect x="68.5" y="33" width="5.2" height="19" rx="2.6"/>
+      <rect x="39" y="46" width="11" height="5.5" rx="2.75" transform="rotate(-32 44 49)"/>
+    </g>
+    ${footerLabels(deriveLabel(t), deriveBadge(t), c.fg)}
+  `,
+
   /* 00 · Volumetric NeRF Ray-Marching + 3D Gaussian Splatting Ellipsoids */
   splats: (t, c) => `
     <g stroke="${c.fg}" stroke-opacity="0.16" stroke-width="1.3">
@@ -376,6 +419,9 @@ function renderAutoBauhaus(t, c, seed) {
 }
 
 const KEYWORD_PRESETS = [
+  [/100x|zoom|telephoto|super.?res/, "zoom"],
+  [/guided.?frame|viewfinder|accessib/, "guided"],
+  [/palm.?timer|hands.?free/, "palm"],
   [/splat|nerf|3dgs|2dgs|gaussian|webgpu|ray.?march/, "splats"],
   [/face|facial|biometric|identity/, "face"],
   [/vehicle|car|traffic|driving|stolen|auto/, "vehicle"],
@@ -449,6 +495,9 @@ export function renderTileArt(tile) {
 }
 
 const MICRO_GLYPHS = {
+  zoom: (c) => `<circle cx="12" cy="12" r="6.8" fill="none" stroke="${c.soft}" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="${c.accent}" stroke-width="1.6"/><circle cx="12" cy="12" r="1.4" fill="${c.fg}"/><path d="M12 3.2v2M12 18.8v2M3.2 12h2M18.8 12h2" stroke="${c.fg}" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/>`,
+  guided: (c) => `<path d="M5.5 9V5.5H9M15 5.5h3.5V9M18.5 15v3.5H15M9 18.5H5.5V15" fill="none" stroke="${c.soft}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="${c.accent}" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="${c.accent}"/>`,
+  palm: (c) => `<path d="M12 4.5 A7.5 7.5 0 0 1 19.5 12" fill="none" stroke="${c.accent}" stroke-width="1.8" stroke-linecap="round"/><rect x="8.5" y="12" width="7" height="6" rx="2.5" fill="${c.fg}"/><path d="M9.5 12V8.2M12 12V7M14.5 12V8.2M7.8 13.5L6.5 11.5" stroke="${c.fg}" stroke-width="1.6" stroke-linecap="round"/>`,
   splats: (c) => `<ellipse cx="12" cy="12" rx="7.5" ry="3.4" transform="rotate(-28 12 12)" fill="none" stroke="${c.soft}" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="7.5" ry="3.4" transform="rotate(28 12 12)" fill="none" stroke="${c.fg}" stroke-width="1.6" opacity="0.85"/><circle cx="12" cy="12" r="2.7" fill="${c.accent}"/>`,
   curve: (c) => `<path d="M5 17 C9 7, 14 17, 19 7" fill="none" stroke="${c.fg}" stroke-width="2.3" stroke-linecap="round"/><circle cx="19" cy="7" r="2.2" fill="${c.accent}"/>`,
   matrix: (c) => `<path d="M5 15 C6 8, 11 8, 10 13 C9 16, 12 16, 12 16" fill="none" stroke="${c.fg}" stroke-width="2" stroke-linecap="round"/><rect x="14" y="6" width="6" height="3" rx="1.5" fill="${c.accent}"/><rect x="14" y="11" width="4.5" height="3" rx="1.5" fill="${c.fg}" opacity="0.7"/><rect x="14" y="16" width="3" height="2.6" rx="1.3" fill="${c.fg}" opacity="0.35"/>`,

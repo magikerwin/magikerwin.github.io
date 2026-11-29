@@ -570,6 +570,22 @@ export function initRing3D(tiles) {
       else strandB.push(pt);
     }
 
+    // For any odd project count N, extend strandB with a virtual opposite-phase partner at pair = PAIRS - 1
+    // so both strands enter the funnel at identical y and symmetric phase (zero skew or kink).
+    if (N % 2 === 1 && strandB.length > 0) {
+      const prevB = strandB[strandB.length - 1];
+      const vPair = PAIRS - 1;
+      const vPhi = (vPair * 46 + angle * 1.1) * DEG;
+      const xDna = -dnaR * Math.sin(vPhi);
+      const yDna = (vPair - (PAIRS - 1) / 2) * dnaDy + dnaYShift;
+      const zDna = -dnaR * Math.cos(vPhi) - 35;
+      const vx = lerp(prevB.rx, xDna, e);
+      const vy = lerp(prevB.ry, yDna, e);
+      const vz = lerp(prevB.rz, zDna, e);
+      const vpf = persp / Math.max(persp - vz, 120);
+      strandB.push({ x: stageCx + vx * vpf, y: stageCy + vy * vpf, z: vz, rx: prevB.rx, ry: prevB.ry, rz: prevB.rz });
+    }
+
     // ONE SINGLE CONTINUOUS SVG (Persistent DOM nodes — 0 innerHTML calls per frame)
     if (svgScene && strandA.length && strandB.length) {
       renderVerticalAxis(stageCx, heroTopWorld, spineCx, helixTopY, e);
@@ -657,7 +673,7 @@ export function initRing3D(tiles) {
           svgScene.heroMidGroup.removeAttribute("display");
           heroVisibleLast = true;
         }
-        const rungPairs = Math.min(strandA.length, strandB.length);
+        const rungPairs = Math.min(strandA.length, strandB.length, Math.floor(N / 2));
         let heroRungsD = "";
         const midOp = (0.8 * heroOp).toFixed(2);
         for (let p = 0; p < rungPairs; p++) {

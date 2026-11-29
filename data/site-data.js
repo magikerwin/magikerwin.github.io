@@ -17,8 +17,8 @@
  *
  * Optional visual overrides:
  *   - label / badge: short tile text (auto-derived if omitted)
- *   - preset: "splats" | "curve" | "matrix" | "camera" | "map" | "helmet" | "face" |
- *             "pedestrian" | "vehicle" | "robot" | "graph" | "nodes" |
+ *   - preset: "zoom" | "guided" | "palm" | "splats" | "curve" | "matrix" | "camera" | "map" |
+ *             "helmet" | "face" | "pedestrian" | "vehicle" | "robot" | "graph" | "nodes" |
  *             "blocks" | "trio" | "bars" | "type"
  *   - theme:  "space" | "crimson" | "cream" | "forest" | "orange" | "cobalt" | "obsidian" |
  *             "gold" | "paper" | "blush" | "slate" | "sand" | "indigo" | "stone" | "teal"
@@ -30,8 +30,8 @@ export const SITE_DATA = {
     brand: "KERWIN",
     fullName: "Kuan-Ying Huang",
     nickname: "Kerwin",
-    roleLine: "Software Engineer at Google",
-    specialty: "AI/ML & 3D Computer Vision",
+    roleLine: "Senior Software Engineer at Google · Pixel Camera",
+    specialty: "On-Device ML & 3D Computer Vision",
     location: "Taipei, Taiwan",
     email: "qwerzxcv98@gmail.com",
     portrait: "./images/head_shot.png",
@@ -71,17 +71,18 @@ export const SITE_DATA = {
   journey: [
     {
       pin: "NOW",
-      categories: ["Rust & WASM"],
+      categories: ["Pixel Camera", "Rust & WASM"],
+      swatchCategory: "Pixel Camera",
       career: {
         variant: "obsidian",
         live: true,
         date: "2021 – Present",
         location: "New Taipei, TW",
-        org: "Google",
-        role: "Software Engineer",
-        desc: "Building production-scale AI/ML applications and turning research models into reliable, real-world software.",
-        filterCategory: "Rust & WASM",
-        chipLabel: "Rust/WASM",
+        org: "Google · Pixel Camera",
+        role: "Senior Software Engineer",
+        desc: "Optimizing on-device ML models (distillation, quantization, pruning) for computational photography—denoising, deblurring, and super-resolution—shipping 100x Zoom / Zoom Enhance, Multiple Cameras Fusion, Guided Frame (Super Bowl '24), and Palm Timer.",
+        filterCategory: "Pixel Camera",
+        chipLabel: "Pixel Camera",
       },
       foundation: {
         type: "focus",
@@ -89,8 +90,11 @@ export const SITE_DATA = {
         kickerLeft: "Highlights",
         kickerRight: "Snapshot",
         items: [
-          { label: "Focus", value: "End-to-end ML pipelines from prototype to scale" },
-          { label: "Side Lab", value: "Rust + Burn neural nets compiled to WebAssembly" },
+          {
+            label: "Focus",
+            value: "On-device ML compression (distillation, quantization, pruning) for denoising, deblurring & super-resolution",
+          },
+          { label: "Side Lab", value: "Rust + Burn neural nets compiled to WebGPU & WASM" },
           {
             label: "Endurance",
             value: "Triathlete",
@@ -117,9 +121,9 @@ export const SITE_DATA = {
         kickerRight: "Spec",
         specs: [
           { label: "Languages", value: "Python · C++ · Rust" },
-          { label: "Specialties", value: "AI/ML · 3D ToF CV" },
+          { label: "Specialties", value: "On-Device ML · Comp. Photo · 3D CV" },
           { label: "Runtimes", value: "TensorFlow · Burn · WASM" },
-          { label: "Edge & Cloud", value: "GCP · Embedded Vision" },
+          { label: "Edge & Cloud", value: "Mobile AI · GCP · Embedded CV" },
         ],
       },
     },
@@ -162,6 +166,24 @@ export const SITE_DATA = {
    * DNA spine beads, Career era swatches, and 4-column Poster Gallery.
    */
   projects: [
+    {
+      label: "100× ZOOM", badge: "P10", preset: "zoom", theme: "obsidian",
+      category: "Pixel Camera", kind: "Launch", stack: "Pixel Camera · AI",
+      title: "Google Pixel 10 Pro · 100x Zoom / Zoom Enhance",
+      url: "https://www.youtube.com/watch?v=reNuCsQwqUE",
+    },
+    {
+      label: "GUIDED", badge: "SB '24", preset: "guided", theme: "teal",
+      category: "Pixel Camera", kind: "Launch", stack: "Pixel Camera · AI",
+      title: "Guided Frame on Google Pixel 8 (Super Bowl Commercial)",
+      url: "https://www.youtube.com/watch?v=o4a92FmcWMM",
+    },
+    {
+      label: "PALM TIMER", badge: "PIXEL", preset: "palm", theme: "cobalt",
+      category: "Pixel Camera", kind: "Launch", stack: "Pixel Camera · CV",
+      title: "Hands-Free Photos with Pixel Palm Timer",
+      url: "https://blog.google/products-and-platforms/devices/pixel/pixel-fold-camera-selfie-tips/",
+    },
     {
       label: "BURN 3DGS", badge: "WGPU", preset: "splats", theme: "space",
       category: "Rust & WASM", kind: "GitHub", stack: "Rust · WebGPU",
