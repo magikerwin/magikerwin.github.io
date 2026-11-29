@@ -222,8 +222,10 @@ function initTriathlonLog(races) {
 
   renderRaces();
 
-  const openModal = () => {
+  const kickerEl = document.getElementById("tri-sheet-kicker");
+  const openModal = (customKicker) => {
     clearTimeout(closeTimer);
+    if (kickerEl) kickerEl.textContent = customKicker || "Endurance Telemetry · Unlocked";
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     requestAnimationFrame(() => modal.classList.add("show"));
@@ -246,6 +248,15 @@ function initTriathlonLog(races) {
   return { open: openModal, close: closeModal };
 }
 
+function formatWatchClock(ms) {
+  const totalSec = Math.max(0, ms) / 1000;
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  const mm = String(mins).padStart(2, "0");
+  const ss = secs < 10 ? `0${secs.toFixed(2)}` : secs.toFixed(2);
+  return `${mm}:${ss}`;
+}
+
 function initAvatarEasterEgg(quotes, races, showToast) {
   const orderedQuotes = TRI_LEG_ORDER.map((leg) => quotes.find((q) => q.leg === leg)).filter(Boolean);
   const seq = orderedQuotes.length ? orderedQuotes : quotes;
@@ -256,16 +267,64 @@ function initAvatarEasterEgg(quotes, races, showToast) {
   const abTag = document.getElementById("ab-tag");
   const abStep = document.getElementById("ab-step");
   const abText = document.getElementById("ab-text");
+  const abLaps = Array.from(document.querySelectorAll("#ab-laps .ab-lap[data-lap]"));
+  const abWatch = document.getElementById("ab-watch");
+  const abClock = document.getElementById("ab-clock");
+  const abSplits = document.getElementById("ab-splits");
+  const abFinish = document.getElementById("ab-finish");
+  const abFinishLabel = document.getElementById("ab-finish-label");
 
   if (avatarBtn && avatarBubble) {
     let tapCount = 0;
     let isOpen = false;
     let pinned = false;
-    let unlocking = false;
     let closeTimer = null;
-    let unlockTimer = null;
+    let clockTimer = null;
+    let startMs = 0;
+    let legStartMs = 0;
+    let swimSec = 0;
+    let bikeSec = 0;
 
-    const showBubble = (idx, stepLabel) => {
+    const stopWatch = () => {
+      if (clockTimer) {
+        clearInterval(clockTimer);
+        clockTimer = null;
+      }
+    };
+
+    const startWatch = () => {
+      stopWatch();
+      startMs = performance.now();
+      legStartMs = startMs;
+      swimSec = 0;
+      bikeSec = 0;
+      if (abWatch) abWatch.hidden = false;
+      if (abClock) abClock.textContent = "⏱ 00:00.00";
+      if (abSplits) abSplits.textContent = "LEG 1/3 · LIVE";
+      clockTimer = setInterval(() => {
+        if (abClock) abClock.textContent = `⏱ ${formatWatchClock(performance.now() - startMs)}`;
+      }, 50);
+    };
+
+    const updateLapTrack = (activeIdx) => {
+      abLaps.forEach((el, i) => {
+        const label = (el.dataset.lap || "").toUpperCase();
+        el.classList.remove("is-done", "is-active");
+        if (activeIdx < 0) {
+          el.textContent = `○ ${label}`;
+        } else if (i < activeIdx) {
+          el.classList.add("is-done");
+          el.textContent = `✓ ${label}`;
+        } else if (i === activeIdx) {
+          el.classList.add("is-active");
+          el.textContent = `${activeIdx === seq.length - 1 ? "✓" : "●"} ${label}`;
+        } else {
+          el.textContent = `○ ${label}`;
+        }
+      });
+    };
+
+    const showBubble = (idx, stepLabel, activeLapIdx = idx) => {
       clearTimeout(closeTimer);
       const safeIdx = ((idx % seq.length) + seq.length) % seq.length;
       const q = seq[safeIdx];
@@ -276,6 +335,7 @@ function initAvatarEasterEgg(quotes, races, showToast) {
       abTag.innerHTML = `${meta.icon}<span>${q.tag}</span>`;
       abStep.textContent = stepLabel || `${safeIdx + 1}/${seq.length} · TAP`;
       abText.textContent = q.text;
+      updateLapTrack(activeLapIdx);
       avatarBubble.hidden = false;
       requestAnimationFrame(() => avatarBubble.classList.add("show"));
       avatarBtn.classList.add("is-active");
@@ -285,9 +345,10 @@ function initAvatarEasterEgg(quotes, races, showToast) {
 
     const closeBubble = () => {
       clearTimeout(closeTimer);
-      clearTimeout(unlockTimer);
+      stopWatch();
       tapCount = 0;
-      unlocking = false;
+      if (abWatch) abWatch.hidden = true;
+      if (abFinish) abFinish.hidden = true;
       if (!isOpen) return;
       isOpen = false;
       pinned = false;
@@ -297,13 +358,27 @@ function initAvatarEasterEgg(quotes, races, showToast) {
       closeTimer = setTimeout(() => { if (!isOpen) avatarBubble.hidden = true; }, 180);
     };
 
+    const crossFinishLine = () => {
+      const now = performance.now();
+      const totalSec = Math.max(0.01, (now - startMs) / 1000);
+      const runSec = Math.max(0.01, (now - legStartMs) / 1000);
+      stopWatch();
+      const kicker = `Endurance Telemetry · 3-Tap Tri ${totalSec.toFixed(2)}s (S ${swimSec.toFixed(1)} · B ${bikeSec.toFixed(1)} · R ${runSec.toFixed(1)})`;
+      closeBubble();
+      raceModal?.open(kicker);
+    };
+
     const scheduleClose = (delay) => {
       if (!pinned) closeTimer = setTimeout(closeBubble, delay);
     };
 
     if (window.matchMedia("(hover: hover)").matches) {
       avatarBtn.addEventListener("mouseenter", () => {
-        if (!isOpen) showBubble(0, raceModal ? "TAP 3× FOR LOG" : "");
+        if (!isOpen) {
+          if (abWatch) abWatch.hidden = true;
+          if (abFinish) abFinish.hidden = true;
+          showBubble(0, raceModal ? "TAP TO START TRI" : "", -1);
+        }
       });
       avatarBtn.addEventListener("mouseleave", () => scheduleClose(220));
       avatarBubble.addEventListener("mouseenter", () => clearTimeout(closeTimer));
@@ -312,30 +387,47 @@ function initAvatarEasterEgg(quotes, races, showToast) {
 
     const handleTap = (e) => {
       e.stopPropagation();
-      if (unlocking) return;
       pinned = true;
       if (!raceModal) {
         const idx = tapCount % seq.length;
         tapCount += 1;
-        showBubble(idx);
+        showBubble(idx, "", idx);
         return;
       }
+
+      if (tapCount >= seq.length) {
+        crossFinishLine();
+        return;
+      }
+
+      const now = performance.now();
       const idx = tapCount;
       tapCount += 1;
-      if (tapCount >= seq.length) {
-        unlocking = true;
-        showBubble(seq.length - 1, `${seq.length}/${seq.length} · UNLOCKED ✓`);
-        unlockTimer = setTimeout(() => {
-          closeBubble();
-          raceModal.open();
-        }, 260);
+
+      if (tapCount === 1) {
+        startWatch();
+        if (abFinish) abFinish.hidden = true;
+        showBubble(idx, `1/${seq.length} · NEXT: BIKE`, idx);
+      } else if (tapCount === 2) {
+        swimSec = Math.max(0.01, (now - legStartMs) / 1000);
+        legStartMs = now;
+        if (abSplits) abSplits.textContent = `S ${swimSec.toFixed(1)}s · LEG 2/3`;
+        if (abFinish) abFinish.hidden = true;
+        showBubble(idx, `2/${seq.length} · NEXT: RUN`, idx);
       } else {
-        const nextTag = seq[tapCount]?.tag;
-        const nextHint = nextTag ? `NEXT: ${nextTag}` : `${seq.length - tapCount} MORE`;
-        showBubble(idx, `${tapCount}/${seq.length} · ${nextHint}`);
+        bikeSec = Math.max(0.01, (now - legStartMs) / 1000);
+        legStartMs = now;
+        if (abSplits) abSplits.textContent = `S ${swimSec.toFixed(1)}s · B ${bikeSec.toFixed(1)}s · FINAL LEG`;
+        if (abFinishLabel) abFinishLabel.textContent = "🏁 Cross Finish Line · Open Race Log";
+        if (abFinish) abFinish.hidden = false;
+        showBubble(idx, `${seq.length}/${seq.length} · FINISH READY`, idx);
       }
     };
 
+    abFinish?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      crossFinishLine();
+    });
     avatarBtn.addEventListener("click", handleTap);
     avatarBubble.addEventListener("click", handleTap);
     document.addEventListener("click", (e) => { if (isOpen && !e.target.closest(".brand-group")) closeBubble(); });
