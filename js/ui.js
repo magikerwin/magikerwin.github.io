@@ -212,10 +212,8 @@ function initTriathlonLog(races) {
 
   renderRaces();
 
-  const kickerEl = document.getElementById("tri-sheet-kicker");
-  const openModal = (customKicker) => {
+  const openModal = () => {
     clearTimeout(closeTimer);
-    if (kickerEl) kickerEl.textContent = customKicker || "Endurance Telemetry · Unlocked";
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     requestAnimationFrame(() => modal.classList.add("show"));
@@ -378,10 +376,9 @@ function initAvatarEasterEgg(quotes, races) {
       if (abSplits) abSplits.textContent = "ALL SPLITS LOCKED ✓";
       if (abStep) abStep.textContent = "3/3 · FINISHED ✓";
       if (abFinishLabel) abFinishLabel.textContent = `🏁 Finished in ${totalSec.toFixed(2)}s · Opening Log…`;
-      const kicker = `3-Tap Tri ${totalSec.toFixed(2)}s · S ${swimSec.toFixed(2)}s · B ${bikeSec.toFixed(2)}s · R ${runSec.toFixed(2)}s`;
       finishTimer = setTimeout(() => {
         closeBubble();
-        raceModal?.open(kicker);
+        raceModal?.open();
       }, 360);
     };
 
