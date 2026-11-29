@@ -182,21 +182,44 @@ body {
 }
 .ab-lap {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2.5px 5px;
-  border-radius: 6px;
+  gap: 1.5px;
+  padding: 4px 5px;
+  border-radius: 7px;
   color: rgba(244, 240, 230, 0.42);
   white-space: nowrap;
   transition: background 150ms ease, color 150ms ease;
 }
+.ab-lap-name {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.1;
+}
+.ab-lap-time {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+  line-height: 1.15;
+}
 .ab-lap.is-done {
-  color: rgba(244, 240, 230, 0.86);
-  background: rgba(255, 255, 255, 0.09);
+  color: rgba(244, 240, 230, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+}
+.ab-lap.is-done .ab-lap-time {
+  color: #38d989;
+  opacity: 1;
 }
 .ab-lap.is-active {
   color: #fff;
   background: var(--tri-accent, var(--accent));
+}
+.ab-lap.is-active .ab-lap-time {
+  opacity: 0.96;
 }
 .ab-lap[data-lap="run"].is-active {
   color: #14151a;
