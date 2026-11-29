@@ -26,6 +26,7 @@ export const TILE_THEMES = {
   forest:  { bg: "#0F5B42", fg: "#F5F2E8", accent: "#FF5214", soft: "#EFEAE0" },
   indigo:  { bg: "#2B2266", fg: "#F5F3FF", accent: "#FF5A36", soft: "#38BDF8" },
   teal:    { bg: "#0E6B78", fg: "#F0FDFA", accent: "#FACC15", soft: "#99F6E4" },
+  space:   { bg: "#161B2E", fg: "#F8F5EE", accent: "#FF5A2C", soft: "#38BDF8" },
 };
 
 const THEME_NAMES = Object.keys(TILE_THEMES);
@@ -88,6 +89,27 @@ function cvBrackets(x, y, w, h, color, len = 10, sw = 2.6, op = 0.85) {
 }
 
 const PRESETS = {
+  /* 00 · Volumetric NeRF Ray-Marching + 3D Gaussian Splatting Ellipsoids */
+  splats: (t, c) => `
+    <g stroke="${c.fg}" stroke-opacity="0.16" stroke-width="1.3">
+      <circle cx="60" cy="48" r="34" fill="none" stroke-dasharray="3 4"/>
+      <line x1="20" y1="68" x2="100" y2="28" stroke-dasharray="3 3"/>
+    </g>
+    <g transform="rotate(-26 60 48)">
+      <ellipse cx="60" cy="48" rx="34" ry="13" fill="${c.soft}" fill-opacity="0.18" stroke="${c.soft}" stroke-width="2.2"/>
+    </g>
+    <g transform="rotate(28 60 48)">
+      <ellipse cx="60" cy="48" rx="28" ry="12" fill="${c.accent}" fill-opacity="0.22" stroke="${c.accent}" stroke-width="2.4"/>
+    </g>
+    <ellipse cx="44" cy="34" rx="10" ry="6" transform="rotate(-18 44 34)" fill="${c.soft}" fill-opacity="0.65"/>
+    <ellipse cx="78" cy="60" rx="11" ry="6.5" transform="rotate(22 78 60)" fill="${c.fg}" fill-opacity="0.72"/>
+    <circle cx="60" cy="48" r="10.5" fill="${c.accent}"/>
+    <circle cx="60" cy="48" r="4" fill="${c.fg}"/>
+    <circle cx="32" cy="62" r="2.8" fill="${c.fg}"/>
+    <circle cx="88" cy="34" r="2.8" fill="${c.soft}"/>
+    ${footerLabels(deriveLabel(t), deriveBadge(t), c.fg)}
+  `,
+
   /* 01 · Generative Drawing Canvas (Rust-Burn Drawing Generator) */
   curve: (t, c) => `
     <rect x="18" y="16" width="84" height="62" rx="12" fill="${c.soft}"/>
@@ -354,6 +376,7 @@ function renderAutoBauhaus(t, c, seed) {
 }
 
 const KEYWORD_PRESETS = [
+  [/splat|nerf|3dgs|2dgs|gaussian|webgpu|ray.?march/, "splats"],
   [/face|facial|biometric|identity/, "face"],
   [/vehicle|car|traffic|driving|stolen|auto/, "vehicle"],
   [/pedestrian|person|people|surveillance|human/, "pedestrian"],
@@ -426,6 +449,7 @@ export function renderTileArt(tile) {
 }
 
 const MICRO_GLYPHS = {
+  splats: (c) => `<ellipse cx="12" cy="12" rx="7.5" ry="3.4" transform="rotate(-28 12 12)" fill="none" stroke="${c.soft}" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="7.5" ry="3.4" transform="rotate(28 12 12)" fill="none" stroke="${c.fg}" stroke-width="1.6" opacity="0.85"/><circle cx="12" cy="12" r="2.7" fill="${c.accent}"/>`,
   curve: (c) => `<path d="M5 17 C9 7, 14 17, 19 7" fill="none" stroke="${c.fg}" stroke-width="2.3" stroke-linecap="round"/><circle cx="19" cy="7" r="2.2" fill="${c.accent}"/>`,
   matrix: (c) => `<path d="M5 15 C6 8, 11 8, 10 13 C9 16, 12 16, 12 16" fill="none" stroke="${c.fg}" stroke-width="2" stroke-linecap="round"/><rect x="14" y="6" width="6" height="3" rx="1.5" fill="${c.accent}"/><rect x="14" y="11" width="4.5" height="3" rx="1.5" fill="${c.fg}" opacity="0.7"/><rect x="14" y="16" width="3" height="2.6" rx="1.3" fill="${c.fg}" opacity="0.35"/>`,
   camera: (c) => `<polygon points="8,7 8,17 16,12" fill="${c.fg}"/><path d="M18 8 A5 5 0 0 1 18 16" fill="none" stroke="${c.accent}" stroke-width="2" stroke-linecap="round"/>`,
