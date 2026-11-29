@@ -89,6 +89,18 @@ function cvBrackets(x, y, w, h, color, len = 10, sw = 2.6, op = 0.85) {
 }
 
 const PRESETS = {
+  /* P0 · Pixel 11 Pro Instant Night Sight (Crescent Moon + Starburst + Fast Shutter Arc) */
+  nightsight: (t, c) => `
+    <circle cx="60" cy="48" r="32" fill="none" stroke="${c.fg}" stroke-opacity="0.16" stroke-width="1.6" stroke-dasharray="3 4"/>
+    <path d="M60 16 A32 32 0 0 1 92 48" fill="none" stroke="${c.soft}" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M63 29 A19 19 0 1 0 79 59 A14.5 14.5 0 1 1 63 29 Z" fill="${c.fg}"/>
+    <path d="M77 25 L79.5 31.5 L86 34 L79.5 36.5 L77 43 L74.5 36.5 L68 34 L74.5 31.5 Z" fill="${c.accent}"/>
+    <circle cx="33" cy="30" r="2.2" fill="${c.soft}"/>
+    <circle cx="84" cy="64" r="2.4" fill="${c.soft}" opacity="0.85"/>
+    <circle cx="38" cy="68" r="1.8" fill="${c.fg}" opacity="0.65"/>
+    ${footerLabels(deriveLabel(t), deriveBadge(t), c.fg)}
+  `,
+
   /* P1 · Pixel 10 Pro 100x Zoom / Zoom Enhance (Telephoto Optical Reticle) */
   zoom: (t, c) => `
     <g stroke="${c.fg}" stroke-opacity="0.22" stroke-width="1.4" fill="none">
@@ -419,6 +431,7 @@ function renderAutoBauhaus(t, c, seed) {
 }
 
 const KEYWORD_PRESETS = [
+  [/night.?sight|low.?light|astro/, "nightsight"],
   [/100x|zoom|telephoto|super.?res/, "zoom"],
   [/guided.?frame|viewfinder|accessib/, "guided"],
   [/palm.?timer|hands.?free/, "palm"],
@@ -495,6 +508,7 @@ export function renderTileArt(tile) {
 }
 
 const MICRO_GLYPHS = {
+  nightsight: (c) => `<path d="M12.5 6 A6 6 0 1 0 17.5 15.5 A4.6 4.6 0 1 1 12.5 6 Z" fill="${c.fg}"/><path d="M16.8 5.5 L17.6 7.5 L19.6 8.3 L17.6 9.1 L16.8 11.1 L16 9.1 L14 8.3 L16 7.5 Z" fill="${c.accent}"/>`,
   zoom: (c) => `<circle cx="12" cy="12" r="6.8" fill="none" stroke="${c.soft}" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="${c.accent}" stroke-width="1.6"/><circle cx="12" cy="12" r="1.4" fill="${c.fg}"/><path d="M12 3.2v2M12 18.8v2M3.2 12h2M18.8 12h2" stroke="${c.fg}" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/>`,
   guided: (c) => `<path d="M5.5 9V5.5H9M15 5.5h3.5V9M18.5 15v3.5H15M9 18.5H5.5V15" fill="none" stroke="${c.soft}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="${c.accent}" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="${c.accent}"/>`,
   palm: (c) => `<path d="M12 4.5 A7.5 7.5 0 0 1 19.5 12" fill="none" stroke="${c.accent}" stroke-width="1.8" stroke-linecap="round"/><rect x="8.5" y="12" width="7" height="6" rx="2.5" fill="${c.fg}"/><path d="M9.5 12V8.2M12 12V7M14.5 12V8.2M7.8 13.5L6.5 11.5" stroke="${c.fg}" stroke-width="1.6" stroke-linecap="round"/>`,
