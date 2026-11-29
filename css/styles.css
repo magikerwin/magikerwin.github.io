@@ -843,39 +843,6 @@ h2 {
 .focus-row { padding-bottom: 8px; border-bottom: 1px dashed var(--hairline); }
 .focus-row:last-child { padding-bottom: 0; border-bottom: none; }
 .focus-val { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 2px; line-height: 1.35; }
-.tri-legs {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 7px;
-}
-.tri-leg {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3.5px 9px 3.5px 7px;
-  border-radius: 999px;
-  border: 1px solid rgba(20, 21, 26, 0.12);
-  background: rgba(253, 251, 246, 0.85);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease, color 140ms ease;
-}
-.tri-leg svg { color: var(--leg-accent, var(--accent)); flex-shrink: 0; }
-.tri-leg:hover,
-.tri-leg.is-done {
-  transform: translateY(-1px);
-  border-color: var(--leg-accent, var(--accent));
-  background: var(--leg-accent, var(--accent));
-  color: #fff;
-}
-.tri-leg:hover svg,
-.tri-leg.is-done svg { color: #fff; }
 
 .stats-inline {
   display: flex;
