@@ -17,9 +17,9 @@
  *
  * Optional visual overrides:
  *   - label / badge: short tile text (auto-derived if omitted)
- *   - preset: "zoom" | "guided" | "palm" | "splats" | "curve" | "matrix" | "camera" | "map" |
- *             "helmet" | "face" | "pedestrian" | "vehicle" | "robot" | "graph" | "nodes" |
- *             "blocks" | "trio" | "bars" | "type"
+ *   - preset: "nightsight" | "zoom" | "guided" | "palm" | "splats" | "curve" | "matrix" |
+ *             "camera" | "map" | "helmet" | "face" | "pedestrian" | "vehicle" | "robot" |
+ *             "graph" | "nodes" | "blocks" | "trio" | "bars" | "type"
  *   - theme:  "space" | "crimson" | "cream" | "forest" | "orange" | "cobalt" | "obsidian" |
  *             "gold" | "paper" | "blush" | "slate" | "sand" | "indigo" | "stone" | "teal"
  *   - image:  "./images/my_demo.png" (real photo/screenshot with Swiss footer overlay)
@@ -80,7 +80,7 @@ export const SITE_DATA = {
         location: "New Taipei, TW",
         org: "Google · Pixel Camera",
         role: "Senior Software Engineer",
-        desc: "Optimizing on-device ML models (distillation, quantization, pruning) for computational photography—denoising, deblurring, and super-resolution—shipping 100x Zoom / Zoom Enhance, Multiple Cameras Fusion, Guided Frame (Super Bowl '24), and Palm Timer.",
+        desc: "Optimizing on-device ML models (distillation, quantization, pruning) for computational photography—denoising, deblurring, and super-resolution—contributing to Instant Night Sight (Pixel 11 Pro), 100x Zoom / Zoom Enhance, Multiple Cameras Fusion, Guided Frame (Super Bowl '24), and Palm Timer.",
         filterCategory: "Pixel Camera",
         chipLabel: "Pixel Camera",
       },
@@ -161,6 +161,12 @@ export const SITE_DATA = {
    * DNA spine beads, Career era swatches, and 4-column Poster Gallery.
    */
   projects: [
+    {
+      label: "NIGHT SIGHT", badge: "P11", preset: "nightsight", theme: "indigo",
+      category: "Pixel Camera", kind: "Launch", stack: "Pixel Camera · AI",
+      title: "Google Pixel 11 Pro · Instant Night Sight (4.5× Faster Low-Light)",
+      url: "https://blog.google/products-and-platforms/devices/pixel/pixel-11-features/#instant-night-sight",
+    },
     {
       label: "100× ZOOM", badge: "P10", preset: "zoom", theme: "obsidian",
       category: "Pixel Camera", kind: "Launch", stack: "Pixel Camera · AI",
