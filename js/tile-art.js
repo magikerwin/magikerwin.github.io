@@ -128,18 +128,17 @@ const PRESETS = {
     ${footerLabels(deriveLabel(t), deriveBadge(t), c.fg)}
   `,
 
-  /* P3 · Pixel Palm Timer (Geometric Raised Palm + Countdown Arc) */
+  /* P3 · Pixel Palm Timer (Geometric Raised Open Palm + Countdown Arc) */
   palm: (t, c) => `
     <circle cx="60" cy="48" r="32" fill="none" stroke="${c.fg}" stroke-opacity="0.2" stroke-width="2"/>
     <path d="M60 16 A32 32 0 0 1 92 48" fill="none" stroke="${c.accent}" stroke-width="3.6" stroke-linecap="round"/>
     <circle cx="92" cy="48" r="3.6" fill="${c.accent}"/>
     <g fill="${c.soft}">
-      <rect x="47" y="47" width="26" height="22" rx="9"/>
-      <rect x="46" y="30" width="5.5" height="21" rx="2.75"/>
-      <rect x="53.5" y="25" width="5.5" height="26" rx="2.75"/>
-      <rect x="61" y="27" width="5.5" height="24" rx="2.75"/>
-      <rect x="68.5" y="33" width="5.2" height="19" rx="2.6"/>
-      <rect x="39" y="46" width="11" height="5.5" rx="2.75" transform="rotate(-32 44 49)"/>
+      <rect x="48.5" y="27" width="5" height="22" rx="2.5"/>
+      <rect x="55.5" y="23.5" width="5" height="25.5" rx="2.5"/>
+      <rect x="62.5" y="26" width="5" height="23" rx="2.5"/>
+      <rect x="69.5" y="32" width="5" height="17" rx="2.5"/>
+      <path d="M48.5 46 H74.5 V56 A13 13 0 0 1 51.1 63.8 L39.1 47.8 A2.65 2.65 0 0 1 43.34 44.62 L47.3 49.9 Q48.5 51.5 48.5 49.4 Z"/>
     </g>
     ${footerLabels(deriveLabel(t), deriveBadge(t), c.fg)}
   `,
@@ -511,7 +510,7 @@ const MICRO_GLYPHS = {
   nightsight: (c) => `<path d="M12.5 6 A6 6 0 1 0 17.5 15.5 A4.6 4.6 0 1 1 12.5 6 Z" fill="${c.fg}"/><path d="M16.8 5.5 L17.6 7.5 L19.6 8.3 L17.6 9.1 L16.8 11.1 L16 9.1 L14 8.3 L16 7.5 Z" fill="${c.accent}"/>`,
   zoom: (c) => `<circle cx="12" cy="12" r="6.8" fill="none" stroke="${c.soft}" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="${c.accent}" stroke-width="1.6"/><circle cx="12" cy="12" r="1.4" fill="${c.fg}"/><path d="M12 3.2v2M12 18.8v2M3.2 12h2M18.8 12h2" stroke="${c.fg}" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/>`,
   guided: (c) => `<path d="M5.5 9V5.5H9M15 5.5h3.5V9M18.5 15v3.5H15M9 18.5H5.5V15" fill="none" stroke="${c.soft}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="${c.accent}" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="${c.accent}"/>`,
-  palm: (c) => `<path d="M12 4.5 A7.5 7.5 0 0 1 19.5 12" fill="none" stroke="${c.accent}" stroke-width="1.8" stroke-linecap="round"/><rect x="8.5" y="12" width="7" height="6" rx="2.5" fill="${c.fg}"/><path d="M9.5 12V8.2M12 12V7M14.5 12V8.2M7.8 13.5L6.5 11.5" stroke="${c.fg}" stroke-width="1.6" stroke-linecap="round"/>`,
+  palm: (c) => `<path d="M12 4.5 A7.5 7.5 0 0 1 19.5 12" fill="none" stroke="${c.accent}" stroke-width="1.8" stroke-linecap="round"/><rect x="8.8" y="12.2" width="7" height="5.8" rx="2.9" fill="${c.fg}"/><path d="M9.7 12.6V8.4M12.3 12.6V7.2M14.9 12.6V8.8M9.5 15.2L6.6 11.8" stroke="${c.fg}" stroke-width="1.6" stroke-linecap="round"/>`,
   splats: (c) => `<ellipse cx="12" cy="12" rx="7.5" ry="3.4" transform="rotate(-28 12 12)" fill="none" stroke="${c.soft}" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="7.5" ry="3.4" transform="rotate(28 12 12)" fill="none" stroke="${c.fg}" stroke-width="1.6" opacity="0.85"/><circle cx="12" cy="12" r="2.7" fill="${c.accent}"/>`,
   curve: (c) => `<path d="M5 17 C9 7, 14 17, 19 7" fill="none" stroke="${c.fg}" stroke-width="2.3" stroke-linecap="round"/><circle cx="19" cy="7" r="2.2" fill="${c.accent}"/>`,
   matrix: (c) => `<path d="M5 15 C6 8, 11 8, 10 13 C9 16, 12 16, 12 16" fill="none" stroke="${c.fg}" stroke-width="2" stroke-linecap="round"/><rect x="14" y="6" width="6" height="3" rx="1.5" fill="${c.accent}"/><rect x="14" y="11" width="4.5" height="3" rx="1.5" fill="${c.fg}" opacity="0.7"/><rect x="14" y="16" width="3" height="2.6" rx="1.3" fill="${c.fg}" opacity="0.35"/>`,
