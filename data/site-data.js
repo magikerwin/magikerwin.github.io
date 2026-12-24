@@ -17,7 +17,7 @@
  *
  * Optional visual overrides:
  *   - label / badge: short tile text (auto-derived if omitted)
- *   - preset: "nightsight" | "zoom" | "guided" | "palm" | "splats" | "curve" | "matrix" |
+ *   - preset: "nightsight" | "zoom" | "guided" | "palm" | "dna" | "splats" | "curve" | "matrix" |
  *             "camera" | "map" | "helmet" | "face" | "pedestrian" | "vehicle" | "robot" |
  *             "graph" | "nodes" | "blocks" | "trio" | "bars" | "type"
  *   - theme:  "space" | "crimson" | "cream" | "forest" | "orange" | "cobalt" | "obsidian" |
@@ -71,7 +71,7 @@ export const SITE_DATA = {
   journey: [
     {
       pin: "NOW",
-      categories: ["Pixel Camera", "Rust & WASM"],
+      categories: ["Pixel Camera", "Web3D & WASM"],
       swatchCategory: "Pixel Camera",
       career: {
         variant: "obsidian",
@@ -94,7 +94,7 @@ export const SITE_DATA = {
             label: "Focus",
             value: "On-device ML compression (distillation, quantization, pruning) for denoising, deblurring & super-resolution",
           },
-          { label: "Side Lab", value: "Rust-Burn neural nets compiled to WebGPU & WASM" },
+          { label: "Side Lab", value: "WebGL2 biophysical simulations & Rust-Burn neural nets on WebGPU / WASM" },
         ],
       },
     },
@@ -186,20 +186,26 @@ export const SITE_DATA = {
       url: "https://blog.google/products-and-platforms/devices/pixel/pixel-fold-camera-selfie-tips/",
     },
     {
+      label: "INSIDE DNA", badge: "WGL2", preset: "dna", theme: "slate",
+      category: "Web3D & WASM", kind: "GitHub", stack: "WebGL2 · 3D",
+      title: "Inside DNA · Playable 3D Molecular Documentary (WebGL2)",
+      url: "https://github.com/magikerwin/inside-dna",
+    },
+    {
       label: "BURN 3DGS", badge: "WGPU", preset: "splats", theme: "space",
-      category: "Rust & WASM", kind: "GitHub", stack: "Rust · WebGPU",
+      category: "Web3D & WASM", kind: "GitHub", stack: "Rust · WebGPU",
       title: "NeRF-Guided 3D Gaussian Splatting (Rust-Burn & WebGPU)",
       url: "https://github.com/magikerwin/burn-nerf-guided-splats",
     },
     {
       label: "BURN GEN", badge: "WASM", preset: "curve", theme: "crimson",
-      category: "Rust & WASM", kind: "GitHub", stack: "Rust · WASM",
+      category: "Web3D & WASM", kind: "GitHub", stack: "Rust · WASM",
       title: "Interactive Drawing Generator (Rust-Burn & WebAssembly)",
       url: "https://github.com/magikerwin/burn-drawing-generator",
     },
     {
       label: "BURN CLS", badge: "WASM", preset: "matrix", theme: "cream",
-      category: "Rust & WASM", kind: "GitHub", stack: "Rust · WASM",
+      category: "Web3D & WASM", kind: "GitHub", stack: "Rust · WASM",
       title: "Interactive Drawing Classifier (Rust-Burn & WebAssembly)",
       url: "https://github.com/magikerwin/burn-drawing-classifier",
     },
