@@ -477,7 +477,7 @@ export function initUI(data) {
   document.querySelectorAll("[data-linkedin]").forEach((a) => (a.href = profile.links.linkedin));
 
   const projectsHeading = document.getElementById("projects-heading");
-  if (projectsHeading) projectsHeading.textContent = `All ${totalProjects} Projects`;
+  if (projectsHeading) projectsHeading.textContent = `All ${totalProjects} Works`;
   const certBadge = document.getElementById("cert-count-badge");
   if (certBadge) certBadge.textContent = `${totalCerts} Credentials`;
 
