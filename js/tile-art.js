@@ -143,6 +143,24 @@ const PRESETS = {
     ${footerLabels(deriveLabel(t), deriveBadge(t), c.fg)}
   `,
 
+  /* D0 · Inside DNA (Cryo-EM Double Helix + Base #20 Active Site) */
+  dna: (t, c) => `
+    <circle cx="60" cy="48" r="34" fill="none" stroke="${c.fg}" stroke-opacity="0.16" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <g stroke="${c.fg}" stroke-opacity="0.78" stroke-width="2.4" stroke-linecap="round">
+      <line x1="54" y1="26" x2="66" y2="26"/>
+      <line x1="47.5" y1="33.2" x2="72.5" y2="33.2"/>
+      <line x1="50" y1="40.8" x2="70" y2="40.8"/>
+      <line x1="50" y1="55.2" x2="70" y2="55.2"/>
+      <line x1="47.5" y1="62.8" x2="72.5" y2="62.8"/>
+      <line x1="54" y1="70" x2="66" y2="70"/>
+    </g>
+    <path d="M72 20 C40 26, 40 40, 60 48 S80 70, 48 76" fill="none" stroke="${c.soft}" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M48 20 C80 26, 80 40, 60 48 S40 70, 72 76" fill="none" stroke="${c.accent}" stroke-width="4.6" stroke-linecap="round"/>
+    <circle cx="60" cy="48" r="7.2" fill="#14B8A6" fill-opacity="0.22" stroke="#14B8A6" stroke-width="1.6"/>
+    <circle cx="60" cy="48" r="3.4" fill="#14B8A6"/>
+    ${footerLabels(deriveLabel(t), deriveBadge(t), c.fg)}
+  `,
+
   /* 00 · Volumetric NeRF Ray-Marching + 3D Gaussian Splatting Ellipsoids */
   splats: (t, c) => `
     <g stroke="${c.fg}" stroke-opacity="0.16" stroke-width="1.3">
@@ -434,6 +452,7 @@ const KEYWORD_PRESETS = [
   [/100x|zoom|telephoto|super.?res/, "zoom"],
   [/guided.?frame|viewfinder|accessib/, "guided"],
   [/palm.?timer|hands.?free/, "palm"],
+  [/\bdna\b|helix|crispr|molecul|biophys/, "dna"],
   [/splat|nerf|3dgs|2dgs|gaussian|webgpu|ray.?march/, "splats"],
   [/face|facial|biometric|identity/, "face"],
   [/vehicle|car|traffic|driving|stolen|auto/, "vehicle"],
@@ -511,6 +530,7 @@ const MICRO_GLYPHS = {
   zoom: (c) => `<circle cx="12" cy="12" r="6.8" fill="none" stroke="${c.soft}" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="${c.accent}" stroke-width="1.6"/><circle cx="12" cy="12" r="1.4" fill="${c.fg}"/><path d="M12 3.2v2M12 18.8v2M3.2 12h2M18.8 12h2" stroke="${c.fg}" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/>`,
   guided: (c) => `<path d="M5.5 9V5.5H9M15 5.5h3.5V9M18.5 15v3.5H15M9 18.5H5.5V15" fill="none" stroke="${c.soft}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="${c.accent}" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="${c.accent}"/>`,
   palm: (c) => `<path d="M12 4.5 A7.5 7.5 0 0 1 19.5 12" fill="none" stroke="${c.accent}" stroke-width="1.8" stroke-linecap="round"/><rect x="8.8" y="12.2" width="7" height="5.8" rx="2.9" fill="${c.fg}"/><path d="M9.7 12.6V8.4M12.3 12.6V7.2M14.9 12.6V8.8M9.5 15.2L6.6 11.8" stroke="${c.fg}" stroke-width="1.6" stroke-linecap="round"/>`,
+  dna: (c) => `<line x1="8" y1="8.2" x2="16" y2="8.2" stroke="${c.fg}" stroke-opacity="0.75" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="15.8" x2="16" y2="15.8" stroke="${c.fg}" stroke-opacity="0.75" stroke-width="1.4" stroke-linecap="round"/><path d="M7.5 4.5 C16.5 8, 7.5 16, 16.5 19.5" fill="none" stroke="${c.accent}" stroke-width="2" stroke-linecap="round"/><path d="M16.5 4.5 C7.5 8, 16.5 16, 7.5 19.5" fill="none" stroke="${c.soft}" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="#14B8A6"/>`,
   splats: (c) => `<ellipse cx="12" cy="12" rx="7.5" ry="3.4" transform="rotate(-28 12 12)" fill="none" stroke="${c.soft}" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="7.5" ry="3.4" transform="rotate(28 12 12)" fill="none" stroke="${c.fg}" stroke-width="1.6" opacity="0.85"/><circle cx="12" cy="12" r="2.7" fill="${c.accent}"/>`,
   curve: (c) => `<path d="M5 17 C9 7, 14 17, 19 7" fill="none" stroke="${c.fg}" stroke-width="2.3" stroke-linecap="round"/><circle cx="19" cy="7" r="2.2" fill="${c.accent}"/>`,
   matrix: (c) => `<path d="M5 15 C6 8, 11 8, 10 13 C9 16, 12 16, 12 16" fill="none" stroke="${c.fg}" stroke-width="2" stroke-linecap="round"/><rect x="14" y="6" width="6" height="3" rx="1.5" fill="${c.accent}"/><rect x="14" y="11" width="4.5" height="3" rx="1.5" fill="${c.fg}" opacity="0.7"/><rect x="14" y="16" width="3" height="2.6" rx="1.3" fill="${c.fg}" opacity="0.35"/>`,
