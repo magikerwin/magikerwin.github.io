@@ -48,7 +48,7 @@ export const SITE_DATA = {
       {
         leg: "bike",
         tag: "BIKE",
-        color: "#E8431F",
+        color: "#C43211",
         text: "Max wattage on climbs. CPU throttling, legs overfitting.",
       },
       {
