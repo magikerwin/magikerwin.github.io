@@ -18,11 +18,9 @@ Defined in [`css/tokens.css`](./css/tokens.css). Inspired by **Braun / Dieter Ra
 | `--muted` | `#63626a` | Mono kickers, metadata, muted labels (`>= 4.63:1` on all light surfaces) |
 | `--accent` | `#e8431f` | Bright graphic rings, focus outlines, DNA strand B |
 | `--accent-text` | `#c43211` | Accessible small orange text & white-on-orange badges (`4.84:1` on `--bg`, `5.51:1` with `#fff`) |
-| `--vermilion` | `#dc3b19` | Legacy signal-orange accent; Contact card uses `#c83212 → #ae270c` with dark-tinted glass buttons (`rgba(20,21,26,0.22)`) |
-| `--cobalt` | `#1e4dd8` | Cloud & Vision track accent |
 | `--hairline` / `--hairline-hi` | `rgba(20,21,26,0.11)` / `0.24` | Structural borders & dashed dividers |
 
-**Discipline / Track Accents:** Swim `#0b7a75` · Bike `#c43211` · Run `#d99b00` (`#14151a` ink on amber pills) · Cloud `#1943b8` · Algorithms `#0f5b42` · Space Navy `#161B2E` + Sky Cyan `#38BDF8`
+**Contact Card & Discipline Accents:** Contact vermilion `#c83212 → #ae270c` (dark-tinted glass buttons `rgba(20,21,26,0.22)`) · Swim `#0b7a75` · Bike `#c43211` · Run `#d99b00` (`#14151a` ink on amber pills) · Cloud `#1943b8` · Algorithms `#0f5b42` · Space Navy `#161B2E` + Sky Cyan `#38BDF8`
 
 ### Typography & Surfaces
 - **Display & Body (`--sans`):** System geometric sans; tight display tracking (`-0.04em` on `h1`, `-0.025em` on org/modal headings).
