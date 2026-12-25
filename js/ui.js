@@ -8,7 +8,7 @@ const TRI_META = {
   },
   bike: {
     label: "Bike",
-    color: "#E8431F",
+    color: "#C43211",
     icon: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4.5-7.5h4.5l3 7.5M10.5 9.5L13 17H6M14 6.5h3"/></svg>`,
   },
   run: {
@@ -331,6 +331,7 @@ function initAvatarEasterEgg(quotes, races) {
       const accent = q.color || meta.color;
       avatarBtn.style.setProperty("--tri-accent", accent);
       avatarBubble.style.setProperty("--tri-accent", accent);
+      avatarBubble.dataset.leg = q.leg;
       abTag.innerHTML = `${meta.icon}<span>${q.tag}</span>`;
       abStep.textContent = stepLabel || `${safeIdx + 1}/${seq.length} · TAP`;
       abText.textContent = q.text;
