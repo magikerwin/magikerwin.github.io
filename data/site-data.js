@@ -259,9 +259,9 @@ export const SITE_DATA = {
     },
     {
       label: "C++ ML", badge: "CORE", preset: "nodes", theme: "sand",
-      category: "Experiments", kind: "GitHub", stack: "C++ · ML",
-      title: "Machine Learning From Scratch with C++",
-      url: "https://github.com/magikerwin/ML-From-Scratch-With-CPP",
+      category: "Experiments", kind: "GitHub", stack: "C++17 · WASM",
+      title: "Machine Learning From Scratch with C++ (Header-Only & WebAssembly)",
+      url: "https://github.com/magikerwin/ml-from-scratch-cpp",
     },
     {
       label: "RECSYS", badge: "TF2", preset: "blocks", theme: "indigo",
