@@ -174,6 +174,7 @@ export function initRing3D(tiles) {
   let pulseClock = 0;
   let autoPauseUntil = 0;
   let lastNow = performance.now();
+  let rafId = 0;
   let lastActiveTileIdx = -1;
   let lastHeroE = -1;
   let lastViewW = 0;
@@ -206,6 +207,12 @@ export function initRing3D(tiles) {
     isPhone: window.innerWidth <= 680,
     isMid: window.innerWidth <= 960,
   };
+
+  function scheduleTick() {
+    if (rafId || document.hidden) return;
+    lastNow = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
 
   function measure() {
     const sy = window.scrollY;
@@ -285,15 +292,19 @@ export function initRing3D(tiles) {
     }
   }
   measure();
-  window.addEventListener("resize", measure, { passive: true });
-  window.visualViewport?.addEventListener("resize", measure, { passive: true });
+  const onLayoutChange = () => {
+    measure();
+    scheduleTick();
+  };
+  window.addEventListener("resize", onLayoutChange, { passive: true });
+  window.visualViewport?.addEventListener("resize", onLayoutChange, { passive: true });
   if (typeof ResizeObserver !== "undefined") {
-    const ro = new ResizeObserver(measure);
+    const ro = new ResizeObserver(onLayoutChange);
     ro.observe(dnaWorld);
     if (heroEl) ro.observe(heroEl);
     if (dnaWrap) ro.observe(dnaWrap);
   }
-  document.fonts?.ready?.then(measure);
+  document.fonts?.ready?.then(onLayoutChange);
 
   function normDeg(deg) { return ((deg + 180) % 360 + 360) % 360 - 180; }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -308,6 +319,7 @@ export function initRing3D(tiles) {
     targetAngle = angle + shortestDelta(angle, -target * STEP);
     vel = 0;
     autoPauseUntil = performance.now() + 3600;
+    scheduleTick();
   }
 
   function updateCaption(idx) {
@@ -456,16 +468,15 @@ export function initRing3D(tiles) {
   }
 
   function tick(now = performance.now()) {
+    rafId = 0;
+    if (document.hidden) return;
     const dt = Math.min(Math.max((now - lastNow) / 1000, 0.001), 0.05);
     lastNow = now;
 
     const sy = window.scrollY;
     const worldBottom = lay.worldTop + lay.wh - sy;
-    // Pause 3D + SVG work automatically when scrolled past #dna-world (saves mobile battery)
-    if (worldBottom < -40) {
-      requestAnimationFrame(tick);
-      return;
-    }
+    // Sleep rAF completely when scrolled past #dna-world (0% idle CPU/battery)
+    if (worldBottom < -40) return;
 
     if (!dragging) {
       if (targetAngle !== null) {
@@ -830,14 +841,27 @@ export function initRing3D(tiles) {
       updateCaption(hoveredTile >= 0 ? hoveredTile : (e > 0.5 ? frontMostIdx : ringFrontIdx));
     }
 
-    requestAnimationFrame(tick);
+    const needsMore =
+      !reducedMotion ||
+      dragging ||
+      targetAngle !== null ||
+      Math.abs(vel) > 0.06 ||
+      Math.abs(scrollP - morph) >= 0.0012;
+    if (needsMore && !document.hidden) rafId = requestAnimationFrame(tick);
   }
-  requestAnimationFrame(tick);
+  scheduleTick();
 
-  stage.addEventListener("mouseenter", () => { stageHovered = true; });
-  stage.addEventListener("mouseleave", () => { stageHovered = false; hoveredTile = -1; });
+  window.addEventListener("scroll", () => {
+    if (lay.worldTop + lay.wh - window.scrollY >= -40) scheduleTick();
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && lay.worldTop + lay.wh - window.scrollY >= -40) scheduleTick();
+  });
 
-  const startDrag = (x) => { dragging = true; moved = false; targetAngle = null; lastX = x; vel = 0; };
+  stage.addEventListener("mouseenter", () => { stageHovered = true; scheduleTick(); });
+  stage.addEventListener("mouseleave", () => { stageHovered = false; hoveredTile = -1; scheduleTick(); });
+
+  const startDrag = (x) => { dragging = true; moved = false; targetAngle = null; lastX = x; vel = 0; scheduleTick(); };
   const moveDrag = (x) => {
     if (!dragging) return;
     const dx = x - lastX;
@@ -848,6 +872,7 @@ export function initRing3D(tiles) {
     vel = dx * 0.34;
     angle += vel;
     lastX = x;
+    scheduleTick();
   };
   const endDrag = () => { dragging = false; };
 
@@ -864,13 +889,14 @@ export function initRing3D(tiles) {
       targetAngle = null;
       autoPauseUntil = 0;
       angle -= e.deltaX * 0.22;
+      scheduleTick();
     }
   }, { passive: false });
 
   tileEls.forEach((el) => {
     const idx = Number(el.dataset.idx);
-    el.addEventListener("mouseenter", () => { hoveredTile = idx; });
-    el.addEventListener("mouseleave", () => { hoveredTile = -1; });
+    el.addEventListener("mouseenter", () => { hoveredTile = idx; scheduleTick(); });
+    el.addEventListener("mouseleave", () => { hoveredTile = -1; scheduleTick(); });
     el.addEventListener("click", () => {
       if (moved) return;
       const t = tiles[idx];
