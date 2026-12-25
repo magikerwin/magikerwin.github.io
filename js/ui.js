@@ -118,6 +118,7 @@ function initTriathlonLog(races) {
 
   let activeDist = "All";
   let isOpen = false;
+  let prevFocus = null;
   let closeTimer = null;
 
   const finished = races.filter((r) => r.status !== "upcoming");
@@ -198,14 +199,18 @@ function initTriathlonLog(races) {
   tabsEl.innerHTML = ["All", ...distances]
     .map((d) => {
       const cnt = d === "All" ? races.length : races.filter((r) => (r.distance || "Other") === d).length;
-      return `<button class="tri-d-tab ${d === "All" ? "active" : ""}" type="button" role="tab" data-dist="${d}">${d} (${cnt})</button>`;
+      return `<button class="tri-d-tab ${d === "All" ? "active" : ""}" type="button" role="tab" aria-selected="${d === "All"}" data-dist="${d}">${d} (${cnt})</button>`;
     })
     .join("");
 
   tabsEl.querySelectorAll(".tri-d-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeDist = btn.dataset.dist;
-      tabsEl.querySelectorAll(".tri-d-tab").forEach((b) => b.classList.toggle("active", b === btn));
+      tabsEl.querySelectorAll(".tri-d-tab").forEach((b) => {
+        const isAct = b === btn;
+        b.classList.toggle("active", isAct);
+        b.setAttribute("aria-selected", String(isAct));
+      });
       renderRaces();
     });
   });
@@ -214,8 +219,17 @@ function initTriathlonLog(races) {
 
   const openModal = () => {
     clearTimeout(closeTimer);
+    const active = document.activeElement;
+    prevFocus =
+      active instanceof HTMLElement &&
+      active !== document.body &&
+      active !== document.documentElement &&
+      !active.closest("[hidden]")
+        ? active
+        : null;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
+    closeBtn?.focus({ preventScroll: true });
     requestAnimationFrame(() => modal.classList.add("show"));
     isOpen = true;
   };
@@ -226,6 +240,16 @@ function initTriathlonLog(races) {
     isOpen = false;
     modal.classList.remove("show");
     document.body.style.overflow = "";
+    const restoreTarget =
+      prevFocus &&
+      prevFocus.isConnected &&
+      prevFocus !== document.body &&
+      prevFocus !== document.documentElement &&
+      !prevFocus.closest("[hidden]")
+        ? prevFocus
+        : document.getElementById("avatar-trigger");
+    prevFocus = null;
+    restoreTarget?.focus({ preventScroll: true });
     closeTimer = setTimeout(() => { if (!isOpen) modal.hidden = true; }, 200);
   };
 
@@ -572,12 +596,16 @@ export function initUI(data) {
   const moreBtn = document.getElementById("gallery-more");
 
   tabsEl.innerHTML = categories
-    .map((c) => `<button class="f-tab ${c === "All" ? "active" : ""}" data-cat="${c}" type="button">${c === "All" ? `All (${numbered.length})` : c}</button>`)
+    .map((c) => `<button class="f-tab ${c === "All" ? "active" : ""}" role="tab" aria-selected="${c === "All"}" data-cat="${c}" type="button">${c === "All" ? `All (${numbered.length})` : c}</button>`)
     .join("");
 
   function setCategory(cat) {
     activeCat = cat;
-    tabsEl.querySelectorAll(".f-tab").forEach((x) => x.classList.toggle("active", x.dataset.cat === cat));
+    tabsEl.querySelectorAll(".f-tab").forEach((x) => {
+      const isAct = x.dataset.cat === cat;
+      x.classList.toggle("active", isAct);
+      x.setAttribute("aria-selected", String(isAct));
+    });
     renderGallery();
   }
 
@@ -649,7 +677,7 @@ export function initUI(data) {
   cTabsEl.innerHTML = tabGroups
     .map(
       (t, i) =>
-        `<button class="c-tab ${i === 0 ? "active" : ""}" data-i="${i}" type="button">${t.dot ? `<span class="c-tab-dot" style="background:${t.dot};"></span>` : ""}${t.label}</button>`
+        `<button class="c-tab ${i === 0 ? "active" : ""}" role="tab" aria-selected="${i === 0}" data-i="${i}" type="button">${t.dot ? `<span class="c-tab-dot" style="background:${t.dot};"></span>` : ""}${t.label}</button>`
     )
     .join("");
 
@@ -670,7 +698,11 @@ export function initUI(data) {
   cTabsEl.querySelectorAll(".c-tab").forEach((b) => {
     b.addEventListener("click", () => {
       certGroup = Number(b.dataset.i);
-      cTabsEl.querySelectorAll(".c-tab").forEach((x) => x.classList.toggle("active", x === b));
+      cTabsEl.querySelectorAll(".c-tab").forEach((x) => {
+        const isAct = x === b;
+        x.classList.toggle("active", isAct);
+        x.setAttribute("aria-selected", String(isAct));
+      });
       renderCerts();
     });
   });
